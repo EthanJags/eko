@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveQuest - Your Ultimate Date Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-default">
+    <!-- Floating Mascot -->
+    <div id="mascot" class="mascot">
+        <div class="mascot-body">💕</div>
+        <div class="mascot-speech" id="mascot-speech">
+            Hey lovebirds! Ready for an adventure? 🌟
+        </div>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn" data-theme="default">🌈</button>
+        <button class="theme-btn" data-theme="dark">🌙</button>
+        <button class="theme-btn" data-theme="sunset">🌅</button>
+        <button class="theme-btn" data-theme="ocean">🌊</button>
+        <button class="theme-btn" data-theme="forest">🌲</button>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel">
+        <button class="settings-toggle" id="settings-toggle">⚙️</button>
+        <div class="settings-content">
+            <h3>Preferences</h3>
+            <div class="setting-item">
+                <label>Sound Effects</label>
+                <input type="checkbox" id="sound-toggle" checked>
+            </div>
+            <div class="setting-item">
+                <label>Animations</label>
+                <input type="checkbox" id="animation-toggle" checked>
+            </div>
+            <div class="setting-item">
+                <label>Notifications</label>
+                <input type="checkbox" id="notification-toggle" checked>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Enhanced Header -->
+        <header class="enhanced-header">
+            <div class="header-top">
+                <div class="app-title">
+                    <h1>🌟 LoveQuest</h1>
+                    <p class="tagline">Your Ultimate Date Adventure Awaits!</p>
+                </div>
+                <div class="weather-widget" id="weather-widget">
+                    <div class="weather-icon">☀️</div>
+                    <div class="weather-info">
+                        <div class="weather-temp">72°F</div>
+                        <div class="weather-desc">Perfect date weather!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Score Display -->
+            <div class="score-dashboard">
+                <div class="score-card">
+                    <div class="score-icon">💎</div>
+                    <div class="score-info">
+                        <span class="score-label">Love Points</span>
+                        <span id="total-score" class="score-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="score-card">
+                    <div class="score-icon">🏆</div>
+                    <div class="score-info">
+                        <span class="score-label">Level</span>
+                        <span id="achievement-level" class="score-value">1</span>
+                    </div>
+                </div>
+                
+                <div class="score-card">
+                    <div class="score-icon">🔥</div>
+                    <div class="score-info">
+                        <span class="score-label">Streak</span>
+                        <span id="streak-count" class="score-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="score-card full-width">
+                    <div class="progress-container">
+                        <div class="progress-label">Progress to Level <span id="next-level">2</span></div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text"><span id="progress-points">0</span>/1000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Display -->
+            <div class="badges-container" id="badges-container">
+                <h3>Your Achievements</h3>
+                <div class="badges-grid" id="badges-grid">
+                    <div class="badge-placeholder">Complete your first activity to unlock badges! 🏅</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mood & Time Tracker -->
+        <div class="mood-tracker">
+            <h3>How are you feeling today?</h3>
+            <div class="mood-options">
+                <button class="mood-btn" data-mood="romantic">😍 Romantic</button>
+                <button class="mood-btn" data-mood="adventurous">🚀 Adventurous</button>
+                <button class="mood-btn" data-mood="relaxed">😌 Relaxed</button>
+                <button class="mood-btn" data-mood="playful">🎉 Playful</button>
+                <button class="mood-btn" data-mood="cozy">🏠 Cozy</button>
+            </div>
+        </div>
+
+        <!-- Enhanced Controls -->
+        <div class="enhanced-controls">
+            <div class="controls-header">
+                <h2>✨ Customize Your Adventure</h2>
+                <p>Tell us what you're in the mood for!</p>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="intimacy">💕 Intimacy Level</label>
+                    <div class="slider-container">
+                        <input type="range" id="intimacy" min="1" max="10" value="5">
+                        <div class="slider-labels">
+                            <span>Casual</span>
+                            <span id="intimacy-value" class="slider-value">5</span>
+                            <span>Intimate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="spontaneity">🎲 Spontaneity Level</label>
+                    <div class="slider-container">
+                        <input type="range" id="spontaneity" min="1" max="10" value="5">
+                        <div class="slider-labels">
+                            <span>Planned</span>
+                            <span id="spontaneity-value" class="slider-value">5</span>
+                            <span>Wild</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="budget">💰 Budget Range</label>
+                    <select id="budget" class="styled-select">
+                        <option value="any">Any Budget</option>
+                        <option value="free">Free ($0)</option>
+                        <option value="low">Budget-Friendly ($1-25)</option>
+                        <option value="medium">Moderate ($25-75)</option>
+                        <option value="high">Splurge ($75+)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="difficulty">⚡ Energy Level</label>
+                    <select id="difficulty" class="styled-select">
+                        <option value="any">Any Energy</option>
+                        <option value="low">Chill & Relaxed</option>
+                        <option value="medium">Moderate Activity</option>
+                        <option value="high">High Energy</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="time-of-day">🕐 Time Preference</label>
+                    <select id="time-of-day" class="styled-select">
+                        <option value="any">Anytime</option>
+                        <option value="morning">Morning (6AM-12PM)</option>
+                        <option value="afternoon">Afternoon (12PM-6PM)</option>
+                        <option value="evening">Evening (6PM-12AM)</option>
+                        <option value="late">Late Night (12AM-6AM)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="location">📍 Location Type</label>
+                    <select id="location" class="styled-select">
+                        <option value="any">Anywhere</option>
+                        <option value="indoor">Indoor</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="home">At Home</option>
+                        <option value="public">Public Places</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="suggest-btn" class="primary-btn">
+                    <span class="btn-icon">🎯</span>
+                    Find My Perfect Date
+                </button>
+                <button id="surprise-btn" class="secondary-btn">
+                    <span class="btn-icon">🎲</span>
+                    Surprise Me!
+                </button>
+                <button id="challenge-btn" class="accent-btn">
+                    <span class="btn-icon">🏃‍♀️</span>
+                    Weekly Challenge
+                </button>
+            </div>
+        </div>
+
+        <!-- Enhanced Suggestions -->
+        <div class="suggestions-container">
+            <div class="suggestions-header">
+                <h2>🌟 Your Perfect Matches</h2>
+                <div class="suggestion-stats">
+                    <span id="match-percentage">95% Match!</span>
+                    <span class="separator">•</span>
+                    <span>Based on your preferences</span>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="active-filters" id="active-filters"></div>
+                <div class="pagination-controls">
+                    <button id="prev-page" class="nav-btn" disabled>
+                        <span>← Prev</span>
+                    </button>
+                    <span id="page-info" class="page-info">Page 1</span>
+                    <button id="next-page" class="nav-btn">
+                        <span>Next →</span>
+                    </button>
+                    <div class="results-count">
+                        <span id="results-count">0</span> amazing activities found
+                    </div>
+                </div>
+            </div>
+
+            <div id="activity-list" class="activity-grid"></div>
+        </div>
+
+        <!-- Enhanced Completed Section -->
+        <div class="completed-section">
+            <div class="section-header">
+                <h2>🏆 Your Love Story</h2>
+                <div class="stats-summary">
+                    <span>Total Adventures: <strong id="total-completed">0</strong></span>
+                    <span>This Week: <strong id="week-completed">0</strong></span>
+                    <span>Favorite Type: <strong id="favorite-type">-</strong></span>
+                </div>
+            </div>
+            <div id="completed-list" class="completed-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">🌟</div>
+                    <h3>Your adventure starts here!</h3>
+                    <p>Complete activities to build your love story and unlock amazing achievements.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Challenge -->
+        <div class="weekly-challenge" id="weekly-challenge">
+            <div class="challenge-header">
+                <h3>🏃‍♀️ This Week's Challenge</h3>
+                <div class="challenge-timer" id="challenge-timer">6 days left</div>
+            </div>
+            <div class="challenge-content">
+                <div class="challenge-title" id="challenge-title">Adventure Seeker</div>
+                <div class="challenge-description" id="challenge-description">
+                    Complete 3 outdoor activities this week to earn the Adventure Seeker badge!
+                </div>
+                <div class="challenge-progress">
+                    <div class="challenge-bar">
+                        <div id="challenge-progress-fill" class="challenge-fill"></div>
+                    </div>
+                    <span id="challenge-progress-text">0/3 completed</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Modals -->
+    <div id="achievement-modal" class="modal">
+        <div class="modal-content achievement-modal">
+            <div class="fireworks">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+            <div class="achievement-animation">
+                <div class="medal-container">
+                    <div class="medal">🏅</div>
+                    <div class="glow"></div>
+                </div>
+                <h3 id="achievement-title">Achievement Unlocked!</h3>
+                <p id="achievement-description">You've reached a new relationship milestone!</p>
+                <div class="achievement-rewards">
+                    <div class="reward">
+                        <span class="reward-icon">💎</span>
+                        <span class="reward-text">+<span id="points-earned">100</span> Love Points</span>
+                    </div>
+                </div>
+                <button id="close-modal" class="celebration-btn">
+                    <span>Amazing! Let's continue 🚀</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Badge Modal -->
+    <div id="badge-modal" class="modal">
+        <div class="modal-content badge-modal">
+            <div class="badge-animation">
+                <div class="badge-icon" id="badge-icon">🏅</div>
+                <h3 id="badge-title">New Badge Earned!</h3>
+                <p id="badge-description">You've unlocked a new achievement!</p>
+                <button id="close-badge-modal" class="badge-btn">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Upload Modal -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content photo-modal">
+            <h3>📸 Capture Your Memory</h3>
+            <p>Upload a photo from your amazing date!</p>
+            <div class="photo-upload-area" id="photo-upload">
+                <div class="upload-icon">📷</div>
+                <p>Drag & drop or click to upload</p>
+                <input type="file" id="photo-input" accept="image/*" hidden>
+            </div>
+            <div class="photo-preview" id="photo-preview" style="display: none;">
+                <img id="preview-image" src="" alt="Preview">
+                <button id="remove-photo" class="remove-btn">✕</button>
+            </div>
+            <div class="modal-actions">
+                <button id="skip-photo" class="secondary-btn">Skip for now</button>
+                <button id="save-photo" class="primary-btn" disabled>Save Memory</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal" class="modal">
+        <div class="modal-content onboarding-modal">
+            <div class="onboarding-step" data-step="1">
+                <div class="step-icon">👋</div>
+                <h2>Welcome to LoveQuest!</h2>
+                <p>Let's create your perfect date adventure experience.</p>
+                <button class="next-step-btn">Let's get started! →</button>
+            </div>
+            
+            <div class="onboarding-step" data-step="2" style="display: none;">
+                <div class="step-icon">💕</div>
+                <h2>What's your relationship style?</h2>
+                <div class="personality-options">
+                    <button class="personality-btn" data-personality="adventurer">
+                        <span>🚀</span>
+                        <strong>The Adventurers</strong>
+                        <small>Always seeking new thrills</small>
+                    </button>
+                    <button class="personality-btn" data-personality="romantic">
+                        <span>🌹</span>
+                        <strong>The Romantics</strong>
+                        <small>Love intimate moments</small>
+                    </button>
+                    <button class="personality-btn" data-personality="homebodies">
+                        <span>🏠</span>
+                        <strong>The Homebodies</strong>
+                        <small>Cozy nights in together</small>
+                    </button>
+                    <button class="personality-btn" data-personality="socialites">
+                        <span>🎉</span>
+                        <strong>The Socialites</strong>
+                        <small>Love being around others</small>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="onboarding-step" data-step="3" style="display: none;">
+                <div class="step-icon">🎯</div>
+                <h2>You're all set!</h2>
+                <p>Ready to discover amazing date ideas tailored just for you!</p>
+                <button id="finish-onboarding" class="finish-btn">Start My Adventure! 🌟</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
